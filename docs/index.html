@@ -65,7 +65,7 @@
         "name": "Ist FinanzGecko wirklich kostenlos?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ja. FinanzGecko ist quelloffen und über GitHub Releases dauerhaft kostenlos nutzbar — ohne Abo und ohne In-App-Käufe."
+          "text": "Ja. FinanzGecko ist dauerhaft kostenlos nutzbar, ohne Abo und ohne In-App-Käufe. Der Quellcode ist öffentlich auf GitHub einsehbar."
         }
       },
       {
@@ -134,10 +134,26 @@
       },
       {
         "@type": "Question",
-        "name": "Welche Banken werden unterstützt?",
+        "name": "Was passiert mit meinen Daten, wenn mein Computer kaputtgeht?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Über 40 Banken, Neobanken, Autobanken und Broker bekommen automatisch ihre echte Markenfarbe, darunter Sparkasse, Volksbank/Raiffeisenbank, Deutsche Bank, Commerzbank, HypoVereinsbank, Targobank, Santander, Postbank, Sparda-Bank, Apobank, BBBank, norisbank, OLB, ING, DKB, N26, comdirect, Consorsbank, C24, bunq, Vivid Money, Openbank, Solarisbank, Klarna, OSKAR, Qonto, Volkswagen Bank, Mercedes-Benz Bank, BMW Bank, Audi Bank, Ford Bank, Renault Bank, Trade Republic, Scalable Capital, Smartbroker, eToro, Bitpanda, Advanzia Bank (Gebührenfrei), Hanseatic Bank, Barclays, PayPal, Wise und Revolut. Diese Liste ist bewusst nicht vollständig und wächst laufend — fehlt deine Bank, kannst du sie direkt im Konto-Formular vorschlagen. Ohne bekannte Bank wird automatisch die Farbe des gewählten Kontotyps verwendet."
+          "text": "Die Datendatei ist mit einem Schlüssel aus dem Schlüsselbund dieses Computers verschlüsselt, eine bloße Kopie der Datei hilft dir auf einem anderen Rechner deshalb nicht. Dein Weg auf einen neuen Computer ist das Backup: In den Einstellungen „Backup exportieren“ wählen (Strg/⌘ + E), am besten mit einem eigenen Passwort, und die Datei z. B. auf einem USB-Stick oder in deinem Cloud-Speicher ablegen. Auf dem neuen Computer FinanzGecko installieren und „Backup importieren“ wählen (Strg/⌘ + I). FinanzGecko erinnert dich auf dem Dashboard, wenn ein Backup fällig ist."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wird FinanzGecko weiterentwickelt?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Seit Juli 2026 sind über 20 Versionen erschienen, die Entwicklung läuft öffentlich auf GitHub, und jede Änderung steht im Änderungsprotokoll. Sollte die Entwicklung eines Tages ruhen, kommst du trotzdem an deine Daten: Ein Backup ohne Passwort ist eine gewöhnliche JSON-Datei, dazu gibt es einen CSV-Export für jede Tabellenkalkulation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welche Banken erkennt FinanzGecko an ihrer Farbe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Über 40 Banken, Neobanken, Autobanken und Broker bekommen automatisch ihre echte Markenfarbe. Das ist reine Optik: FinanzGecko verbindet sich mit keiner Bank, die Kontostände trägst du selbst ein. Dabei sind Sparkasse, Volksbank/Raiffeisenbank, Deutsche Bank, Commerzbank, HypoVereinsbank, Targobank, Santander, Postbank, Sparda-Bank, Apobank, BBBank, norisbank, OLB, ING, DKB, N26, comdirect, Consorsbank, C24, bunq, Vivid Money, Openbank, Solarisbank, Klarna, OSKAR, Qonto, Volkswagen Bank, Mercedes-Benz Bank, BMW Bank, Audi Bank, Ford Bank, Renault Bank, Trade Republic, Scalable Capital, Smartbroker, eToro, Bitpanda, Advanzia Bank (Gebührenfrei), Hanseatic Bank, Barclays, PayPal, Wise und Revolut. Diese Liste ist bewusst nicht vollständig und wächst laufend — fehlt deine Bank, kannst du sie direkt im Konto-Formular vorschlagen. Ohne bekannte Bank wird automatisch die Farbe des gewählten Kontotyps verwendet."
         }
       }
     ]
@@ -173,10 +189,10 @@
         </p>
 
         <div class="cta-group">
-          <a class="btn" href="#download">Kostenlos herunterladen →</a>
+          <a class="btn" href="download.html">Kostenlos für Windows, macOS &amp; Linux →</a>
           <a class="btn btn-secondary" href="documentation.html">Zur Dokumentation</a>
         </div>
-        <p class="micro-trust">Kostenlos · Ohne Anmeldung · Deine Daten bleiben auf deinem Computer</p>
+        <p class="micro-trust">Kostenlos · Ohne Anmeldung · Manuelle Eingabe, kein Bankzugriff · Deine Daten bleiben auf deinem Computer</p>
 
         <div class="tags">
           <span class="tag-group" aria-label="Unterstützte Betriebssysteme">
@@ -188,7 +204,7 @@
           <span class="tag-group" aria-label="Kerneigenschaften">
             <span class="tag tag-feature">100% lokal</span>
             <span class="tag tag-feature">Verschlüsselt</span>
-            <span class="tag tag-feature">Quelloffen</span>
+            <span class="tag tag-feature">Quellcode einsehbar</span>
           </span>
         </div>
 
@@ -351,7 +367,7 @@
           <article class="shot-story">
             <span class="shot-eyebrow">Dein Fundament</span>
             <h3>Deine Bank, deine Farbe</h3>
-            <p class="shot-lead">Girokonto, Tagesgeld, Depot, Krypto, Bargeld: Lege so viele Konten an, wie du brauchst, in Euro oder Fremdwährung. Über 40 gängige Banken und Neobanken bekommen automatisch ihre echte Markenfarbe<span class="hint" tabindex="0" role="img" aria-label="Fehlt deine Bank in der Liste? Du kannst sie direkt im Konto-Formular vorschlagen." title="Fehlt deine Bank in der Liste? Du kannst sie direkt im Konto-Formular vorschlagen.">ⓘ</span> — alles bleibt dabei auf deinem Rechner, AES-256-verschlüsselt. Kein Bank-Login, keine Cloud, kein Konto bei uns.</p>
+            <p class="shot-lead">Girokonto, Tagesgeld, Depot, Krypto, Bargeld: Lege so viele Konten an, wie du brauchst, in Euro oder Fremdwährung. Über 40 gängige Banken und Neobanken bekommen automatisch ihre echte Markenfarbe, damit du deine Konten auf einen Blick erkennst<span class="hint" tabindex="0" role="img" aria-label="Fehlt deine Bank in der Liste? Du kannst sie direkt im Konto-Formular vorschlagen." title="Fehlt deine Bank in der Liste? Du kannst sie direkt im Konto-Formular vorschlagen.">ⓘ</span> — alles bleibt dabei auf deinem Rechner, AES-256-verschlüsselt. Kein Bank-Login, keine Cloud, kein Konto bei uns.</p>
             <figure class="shot">
               <picture>
                 <!-- Helles Betriebssystem-Theme → helle Aufnahme; ohne Media-Query-Support
@@ -415,7 +431,7 @@
             <span>Keine Registrierung, kein Login, keine Telemetrie.</span>
           </div>
           <div class="trust-item">
-            <strong>Quelloffen</strong>
+            <strong>Quellcode einsehbar</strong>
             <span>Quellcode frei einsehbar auf GitHub.</span>
           </div>
           <div class="trust-item">
@@ -429,10 +445,10 @@
     <section id="download" class="get">
       <div class="wrap">
         <h2>Download</h2>
-        <p class="section-lead">Immer derselbe quelloffene Vermögenstracker — wähle den Weg, der dir am liebsten ist.</p>
+        <p class="section-lead">Immer derselbe Vermögenstracker. Wähle den Weg, der dir am liebsten ist.</p>
         <div class="get-grid">
           <div class="get-card get-card-primary">
-            <h3>Kostenlos &amp; quelloffen</h3>
+            <h3>Kostenlos &amp; offen einsehbar</h3>
             <p>Installer für Linux, macOS und Windows — immer die neueste Version. Quellcode frei einsehbar (<a href="https://github.com/kreativ-anders/finanzgecko/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0, nicht-kommerziell</a>).</p>
             <a class="btn" href="download.html">Kostenlos herunterladen →</a>
             <p class="micro-trust"><a href="#faq-install">Wie installiere ich es für Windows, macOS oder Linux? →</a></p>
@@ -456,7 +472,7 @@
         <div class="faq-list">
           <details>
             <summary>Ist FinanzGecko wirklich kostenlos?</summary>
-            <p>Ja. FinanzGecko ist quelloffen und über GitHub Releases dauerhaft kostenlos nutzbar — ohne Abo und ohne In-App-Käufe.</p>
+            <p>Ja. FinanzGecko ist dauerhaft kostenlos nutzbar, ohne Abo und ohne In-App-Käufe. Der Quellcode ist öffentlich auf GitHub einsehbar.</p>
           </details>
           <details>
             <summary>Wo werden meine Daten gespeichert?</summary>
@@ -494,9 +510,17 @@
             <summary>Ist FinanzGecko ein Haushaltsbuch?</summary>
             <p>Nein. FinanzGecko trackt dein Gesamtvermögen auf Monatsbasis — keine Einzelbuchungen, keine Kategorien für Ausgaben wie Lebensmittel oder Freizeit. Für die tägliche Ausgabenkontrolle sind klassische Haushaltsbuch-Apps besser geeignet; FinanzGecko zeigt dir stattdessen, wie sich dein Vermögen über Monate und Jahre entwickelt.</p>
           </details>
+          <details id="faq-backup">
+            <summary>Was passiert mit meinen Daten, wenn mein Computer kaputtgeht?</summary>
+            <p>Die Datendatei ist mit einem Schlüssel aus dem Schlüsselbund dieses Computers verschlüsselt, eine bloße Kopie der Datei hilft dir auf einem anderen Rechner deshalb nicht. Dein Weg auf einen neuen Computer ist das Backup: In den Einstellungen „Backup exportieren“ wählen (<span class="kbd">Strg/⌘</span> + <span class="kbd">E</span>), am besten mit einem eigenen Passwort, und die Datei z. B. auf einem USB-Stick oder in deinem Cloud-Speicher ablegen. Auf dem neuen Computer FinanzGecko installieren und „Backup importieren“ wählen (<span class="kbd">Strg/⌘</span> + <span class="kbd">I</span>). FinanzGecko erinnert dich auf dem Dashboard, wenn ein Backup fällig ist.</p>
+          </details>
+          <details>
+            <summary>Wird FinanzGecko weiterentwickelt?</summary>
+            <p>Ja. Seit Juli 2026 sind über 20 Versionen erschienen, die Entwicklung läuft öffentlich auf <a href="https://github.com/kreativ-anders/finanzgecko" target="_blank" rel="noopener">GitHub</a>, und jede Änderung steht im <a href="https://github.com/kreativ-anders/finanzgecko/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Änderungsprotokoll</a>. Sollte die Entwicklung eines Tages ruhen, kommst du trotzdem an deine Daten: Ein Backup ohne Passwort ist eine gewöhnliche JSON-Datei, dazu gibt es einen CSV-Export für jede Tabellenkalkulation.</p>
+          </details>
           <details id="faq-banken">
-            <summary>Welche Banken werden unterstützt?</summary>
-            <p>Über 40 Banken, Neobanken, Autobanken und Broker bekommen automatisch ihre echte Markenfarbe, darunter Sparkasse, Volksbank/Raiffeisenbank, Deutsche Bank, Commerzbank, HypoVereinsbank, Targobank, Santander, Postbank, Sparda-Bank, Apobank, BBBank, norisbank, OLB, ING, DKB, N26, comdirect, Consorsbank, C24, bunq, Vivid Money, Openbank, Solarisbank, Klarna, OSKAR, Qonto, Volkswagen Bank, Mercedes-Benz Bank, BMW Bank, Audi Bank, Ford Bank, Renault Bank, Trade Republic, Scalable Capital, Smartbroker, eToro, Bitpanda, Advanzia Bank (Gebührenfrei), Hanseatic Bank, Barclays, PayPal, Wise und Revolut. Diese Liste ist bewusst nicht vollständig und wächst laufend — fehlt deine Bank, kannst du sie direkt im Konto-Formular vorschlagen (<a href="https://github.com/kreativ-anders/finanzgecko/issues/new?title=Bank%20vorschlagen" target="_blank" rel="noopener">GitHub-Issue</a> oder <a href="mailto:finanzgecko@kreativ-anders.de?subject=Bank%20vorschlagen">E-Mail</a>). Ohne bekannte Bank wird automatisch die Farbe des gewählten Kontotyps verwendet.</p>
+            <summary>Welche Banken erkennt FinanzGecko an ihrer Farbe?</summary>
+            <p>Über 40 Banken, Neobanken, Autobanken und Broker bekommen automatisch ihre echte Markenfarbe. Das ist reine Optik: FinanzGecko verbindet sich mit keiner Bank, die Kontostände trägst du selbst ein. Dabei sind Sparkasse, Volksbank/Raiffeisenbank, Deutsche Bank, Commerzbank, HypoVereinsbank, Targobank, Santander, Postbank, Sparda-Bank, Apobank, BBBank, norisbank, OLB, ING, DKB, N26, comdirect, Consorsbank, C24, bunq, Vivid Money, Openbank, Solarisbank, Klarna, OSKAR, Qonto, Volkswagen Bank, Mercedes-Benz Bank, BMW Bank, Audi Bank, Ford Bank, Renault Bank, Trade Republic, Scalable Capital, Smartbroker, eToro, Bitpanda, Advanzia Bank (Gebührenfrei), Hanseatic Bank, Barclays, PayPal, Wise und Revolut. Diese Liste ist bewusst nicht vollständig und wächst laufend — fehlt deine Bank, kannst du sie direkt im Konto-Formular vorschlagen (<a href="https://github.com/kreativ-anders/finanzgecko/issues/new?title=Bank%20vorschlagen" target="_blank" rel="noopener">GitHub-Issue</a> oder <a href="mailto:finanzgecko@kreativ-anders.de?subject=Bank%20vorschlagen">E-Mail</a>). Ohne bekannte Bank wird automatisch die Farbe des gewählten Kontotyps verwendet.</p>
           </details>
         </div>
       </div>
