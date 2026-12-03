@@ -117,6 +117,11 @@ Feature: OS notifications for backup and Vermögenswerte reminders
       Then the notification silently doesn't happen
       And every other app function stays unaffected
 
+    Scenario: A name is shown as written, never as markup
+      Given a Vermögenswert named "<b>Gold</b> & <a href='https://example.com'>Link</a>", e.g. from an imported backup
+      When its reminder notifies on Linux, whose notification servers read markup in the text
+      Then the notification shows that name character for character, without bold text or a link
+
     Scenario: The Dashboard banners are the primary channel
       Given the toggle is off
       Then the backup and Vermögenswerte reminders still appear as banners on the Dashboard
