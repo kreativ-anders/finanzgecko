@@ -5,6 +5,10 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 /// Thin wrapper around `flutter_local_notifications` (native OS Benachrichtigungen, Linux/macOS/Windows).
 // INFO: best-effort throughout — a missing daemon (Linux) or denied authorization (macOS) never crashes.
 // INFO: [requestPermission] is separate from [init] so macOS never shows its system dialog at startup.
+/// Escapes the markup a Linux notification server reads in a body (`<b>`, `<a href>`, entities).
+String escapeNotificationMarkup(String text) =>
+    text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
 class NotificationService {
   NotificationService({FlutterLocalNotificationsPlugin? plugin}) : _injectedPlugin = plugin;
 
@@ -67,7 +71,8 @@ class NotificationService {
       await _plugin.show(
         id: id,
         title: title,
-        body: body,
+        // INFO: the body carries Vermögenswert names, possibly from an imported backup — shown as written.
+        body: Platform.isLinux ? escapeNotificationMarkup(body) : body,
         notificationDetails: NotificationDetails(
           // INFO: macOS suppresses a foreground notification unless presentBanner/presentList are set.
           macOS: DarwinNotificationDetails(
