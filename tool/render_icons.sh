@@ -3,8 +3,8 @@
 #
 #   tool/render_icons.sh && dart run tool/generate_icons.dart
 #
-#   assets/icon/icon.svg        -> assets/icon/icon.png         (1024, master for Windows/Linux/website)
-#   assets/icon/icon-macos.svg  -> assets/icon/icon-macos.png   (1024, Apple icon grid, master for macOS)
+#   assets/icon/icon.svg        -> assets/icon/icon.png         (1024, transparent, master for Windows/Linux/website)
+#   assets/icon/icon-macos.svg  -> assets/icon/icon-macos.png   (1024, dark tile on Apple's icon grid, macOS)
 #   assets/icon/finanzgecko.svg -> assets/logo/finanzgecko-256.png (in-app gecko mark, transparent)
 #   assets/icon/icon.svg        -> docs/assets/icon.svg         (favicon + website header/hero, copied as is)
 #   tool/og_image.html          -> docs/assets/og-image.png     (1200x630 link preview)

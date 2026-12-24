@@ -80,8 +80,8 @@ Details on triggering it (tagged release vs. ad-hoc test build): "Release proces
 
 One master feeds every platform icon format:
 
-- **Source:** the SVGs in `assets/icon/` (`finanzgecko.svg` = gecko mark, `icon.svg` = app tile, `icon-macos.svg`
-  = tile on Apple's icon grid). Rendered to the 1024×1024 masters `icon.png`/`icon-macos.png` (plus in-app mark,
+- **Source:** the SVGs in `assets/icon/` (`finanzgecko.svg` = gecko mark, `icon.svg` = mark on a transparent square for
+  Windows/Linux/website, `icon-macos.svg` = dark tile on Apple's icon grid). Rendered to the 1024×1024 masters `icon.png`/`icon-macos.png` (plus in-app mark,
   website SVG and og-image) by `tool/render_icons.sh` (needs Chrome/Chromium).
 - **Generate:**
 

@@ -46,18 +46,20 @@
   light — practically invisible; now 13.7:1 resp. 6.4:1. The mapping looks swapped at first glance, but isn't:
   don't "straighten it out".
 - Icon pipeline, two stages. **Vector sources** in `assets/icon/`: `finanzgecko.svg` (the gecko mark alone, mint,
-  transparent — the designer's file, unchanged paths), `icon.svg` (mark on the brand-dark `#0A0F0C` rounded tile,
-  full bleed) and `icon-macos.svg` (same tile on Apple's icon grid: 824px body, 100px margin — a full-bleed icon
-  looks oversized next to other Dock icons). `tool/render_icons.sh` rasterizes them with headless Chrome into the
+  transparent — the designer's file, unchanged paths), `icon.svg` (the mark on a **transparent** square
+  canvas — Windows, Linux, website: transparent wherever the platform allows it, user decision December 2026) and
+  `icon-macos.svg` (the mark on the brand-dark `#0A0F0C` rounded tile on Apple's icon grid: 824px body, 100px
+  margin — macOS 26 frames free-form icons in a gray tile, and a full-bleed one looks oversized in the Dock). `tool/render_icons.sh` rasterizes them with headless Chrome into the
   1024px masters `icon.png`/`icon-macos.png`, the in-app mark `assets/logo/finanzgecko-256.png`, copies `icon.svg`
   to `docs/assets/icon.svg` and renders `docs/assets/og-image.png` from `tool/og_image.html`. **Raster stage:**
   `dart run tool/generate_icons.dart` — `flutter_launcher_icons` only for macOS, from `icon-macos.png`
   (`pubspec.yaml`, `windows.generate: false`); Windows `.ico`, Linux Hicolor icons and the website's favicons
-  (`docs/assets/icon-{32,192,512}.png`, `icon.png`, opaque `apple-touch-icon.png`, `docs/favicon.ico`) are built
+  (`docs/assets/icon-{32,192,512}.png`, `icon.png`, `apple-touch-icon.png` — the only opaque one: the mark
+  on `#0A0F0C`, since iOS fills transparency with black, `docs/favicon.ico`) are built
   from `icon.png` by `tool/generate_icons.dart` itself (`generateWindowsIcon`/`generateLinuxIcons`/
   `generateWebIcons`, pure functions, also run by `flutter test`). **No theme-dependent app icon:** Windows and Linux
-  have no mechanism for one, and macOS only through Icon Composer `.icon` files from macOS 26 on — one dark tile
-  everywhere instead (decided December 2026). Reason for the own Windows generator:
+  have no mechanism for one, and macOS only through Icon Composer `.icon` files from macOS 26 on — the same icon in
+  every appearance instead (decided December 2026). Reason for the own Windows generator:
   `flutter_launcher_icons`' own Windows generator writes only a single 256px size into the `.ico`
   (`icon_size` config), which leaves Explorer/taskbar/start menu without an icon after install instead of
   downscaling — `generateWindowsIcon` instead produces a real multi-size `.ico` (16–256px).

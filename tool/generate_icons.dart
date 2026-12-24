@@ -61,9 +61,9 @@ List<String> generateLinuxIcons({String master = masterPath, Map<String, int> ta
   return written;
 }
 
-/// Writes the website's raster icons from the master: PNG favicons/manifest icons ([targets]), a multi-size
-/// `favicon.ico` for clients that ask for `/favicon.ico` blindly, and an opaque square apple-touch icon (iOS
-/// rounds and would show the transparent tile corners as black otherwise). Pure like [generateLinuxIcons].
+/// Writes the website's raster icons from the transparent master: PNG favicons/manifest icons ([targets]), a
+/// multi-size `favicon.ico` for clients that ask for `/favicon.ico` blindly, and an apple-touch icon on the brand
+/// background (iOS fills transparency with black). Pure like [generateLinuxIcons].
 List<String> generateWebIcons({String master = masterPath, Map<String, int> targets = webTargets}) {
   final decoded = _decodeMaster(master);
   final written = <String>[];
@@ -73,7 +73,8 @@ List<String> generateWebIcons({String master = masterPath, Map<String, int> targ
   }
   final touch = img.Image(width: 180, height: 180, numChannels: 4)
     ..clear(img.ColorRgba8(_tileBackground.r, _tileBackground.g, _tileBackground.b, 255));
-  img.compositeImage(touch, _scaled(decoded, 180));
+  // The mark at ~2/3 of the tile, like the macOS icon, so iOS' corner rounding never clips it.
+  img.compositeImage(touch, _scaled(decoded, 120), dstX: 30, dstY: 30);
   File(webAppleTouchPath).writeAsBytesSync(img.encodePng(touch));
   written.add(webAppleTouchPath);
   final ico = img.IcoEncoder().encodeImages([for (final size in webFaviconSizes) _scaled(decoded, size)]);

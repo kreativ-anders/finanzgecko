@@ -13,17 +13,17 @@ gecko — watchful, agile, unobtrusive — as a mascot, not a gimmick.
 
 ## App Icon
 
-![FinanzGecko App Icon](assets/icon/icon.png)
+<img src="assets/icon/icon.png" width="160" height="160" alt="FinanzGecko mark"> <img src="assets/icon/icon-macos.png" width="160" height="160" alt="FinanzGecko macOS icon">
 
 The gecko mark: three rising bars, the tallest growing into a smiling gecko's neck and head, the first curling
-into its spiral tail — mint green (`#00C878`) on a near-black (`#0A0F0C`) rounded tile. The vector master is
-`assets/icon/finanzgecko.svg` (mark alone, transparent); `assets/icon/icon.svg` is the app tile, `icon-macos.svg`
-the same tile on Apple's icon grid. They feed every icon format (macOS/Windows/Linux, taskbar, dock, start menu,
-browser tab, link previews).
+into its spiral tail — mint green (`#00C878`). The vector master is `assets/icon/finanzgecko.svg`.
 
-- **The mark alone** (no tile) is the in-app logo next to the name „FinanzGecko" — header and splash — and always
-  stays mint, in both themes.
-- **The tile** is the app icon everywhere, deliberately the same in light and dark system appearance.
+- **Transparent wherever the platform allows it:** the mark alone, on a transparent background, is the icon for
+  Windows and Linux, the browser favicon, the website header/hero, and the in-app logo next to the name
+  „FinanzGecko" (header and splash). It always stays mint, in both themes. Source: `assets/icon/icon.svg`.
+- **Near-black tile (`#0A0F0C`) only where a background is required:** the macOS app icon (macOS expects a
+  shaped tile and frames free-form icons in gray; source `assets/icon/icon-macos.svg`, Apple's icon grid), the
+  iOS home-screen bookmark (`apple-touch-icon`, iOS fills transparency with black) and the link-preview image.
 - Don't recolor, outline, rotate or stretch the mark.
 
 ## Colors

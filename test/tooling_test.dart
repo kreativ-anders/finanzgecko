@@ -116,7 +116,7 @@ void main() {
         expect(file.readAsBytesSync().sublist(0, 8), [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
         final decoded = img.decodePng(file.readAsBytesSync())!;
         expect([decoded.width, decoded.height], [1024, 1024]);
-        // Rounded tile: an opaque corner means the render lost its alpha (square icon in the Dock/taskbar).
+        // An opaque corner means the render lost its alpha (square background in the Dock/taskbar/browser tab).
         expect(decoded.getPixel(0, 0).a, 0);
         expect(decoded.getPixel(512, 512).a, 255);
       });
@@ -127,6 +127,23 @@ void main() {
       // 100px margin around the 824px body; a full-bleed master looks oversized next to other Dock icons.
       expect(decoded.getPixel(512, 60).a, 0);
       expect(decoded.getPixel(512, 140).a, 255);
+    });
+
+    test('Windows, Linux and website icons keep a transparent background', () {
+      // Only macOS and the apple-touch icon get the dark tile (dev/ai/platform.md).
+      for (final path in [
+        'icons/icon-512.png',
+        'icons/icon-192.png',
+        'docs/assets/icon-32.png',
+        'docs/assets/icon-512.png',
+      ]) {
+        final decoded = img.decodePng(File(path).readAsBytesSync())!;
+        expect(decoded.getPixel(0, 0).a, 0, reason: '$path has an opaque background');
+        expect(decoded.getPixel(decoded.width - 1, decoded.height - 1).a, 0, reason: '$path has an opaque background');
+      }
+      final ico = img.decodeIco(File(windowsIcon).readAsBytesSync())!;
+      expect(ico.getPixel(0, 0).a, 0, reason: 'app_icon.ico has an opaque background');
+      expect(File('docs/assets/icon.svg').readAsStringSync(), isNot(contains('<rect')));
     });
 
     test('the in-app gecko mark is a transparent PNG', () {
