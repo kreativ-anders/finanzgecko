@@ -25,7 +25,7 @@
   brand colors colors a text line, a standalone icon glyph, or a focus/border indicator
   (`InputDecorationTheme.focusedBorder`) uses the `*Text` variant** — fills (button/chip background,
   `AppLineChart` line color, colored badges with dark text on top) stay on the original constant. Exception: the
-  brand wordmark "🦎 FinanzGecko" in the header (`navigation_shell.dart`) stays `kPrimary`, since logos/brand
+  brand wordmark (gecko mark + "FinanzGecko", `BrandWordmark` in `navigation_shell.dart`) stays `kPrimary`, since logos/brand
   names are exempt from the contrast requirement under WCAG 1.4.3. **The same rule applies to
   `docs/assets/style.css`**, which mirrors the app's tokens: the bug already happened there once — the
   JS-highlighted download card (`.download-card-primary`) got `border-color: var(--primary)` and was invisible on

@@ -116,17 +116,12 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
-# Icon-Pipeline: ein 1024x1024-Master (assets/icon/icon.png) speist alle
-# Plattformen, ein einziger Befehl deckt alle drei ab:
-# `dart run tool/generate_icons.dart` (ruft dieses Package für macOS auf und
-# baut Windows- (Multi-Size-.ico) und Linux-Icons selbst aus dem Master).
-# Details siehe README. Windows ist hier bewusst deaktiviert: das Package
-# schreibt fürs Windows-Target nur eine einzige 256px-Größe ins .ico, was in
-# Explorer/Taskleiste/Startmenü als fehlendes Icon endet — siehe
-# generateWindowsIcon() in tool/generate_icons.dart.
+# Only the macOS target is generated here (from its Apple-grid master); Windows/Linux/website icons come from
+# tool/generate_icons.dart — pipeline: dev/ai/platform.md.
 flutter_launcher_icons:
   image_path: "assets/icon/icon.png"
   macos:
     generate: true
+    image_path: "assets/icon/icon-macos.png"
   windows:
     generate: false

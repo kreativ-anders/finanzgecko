@@ -24,7 +24,7 @@ Feature: Window behavior and splash
 
   Scenario: Splash screen on startup
     Given the app is starting
-    Then a brand splash (logo + "🦎 FinanzGecko") is shown for at least 1100ms — the store and window are
+    Then a brand splash (kreativ-anders logo + gecko mark + "FinanzGecko") is shown for at least 1100ms — the store and window are
       already fully initialized by this point, so the splash doesn't gate any real loading
     And after that the app crossfades to the Dashboard view over 400ms
 

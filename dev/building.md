@@ -80,11 +80,13 @@ Details on triggering it (tagged release vs. ad-hoc test build): "Release proces
 
 One master feeds every platform icon format:
 
-- **Master:** `assets/icon/icon.png`, 1024×1024 PNG, square (smaller source = blurry macOS variant).
+- **Source:** the SVGs in `assets/icon/` (`finanzgecko.svg` = gecko mark, `icon.svg` = mark on a transparent square for
+  Windows/Linux/website, `icon-macos.svg` = dark tile on Apple's icon grid). Rendered to the 1024×1024 masters `icon.png`/`icon-macos.png` (plus in-app mark,
+  website SVG and og-image) by `tool/render_icons.sh` (needs Chrome/Chromium).
 - **Generate:**
 
   ```bash
-  dart run tool/generate_icons.dart
+  tool/render_icons.sh && dart run tool/generate_icons.dart
   ```
 
   macOS goes through `flutter_launcher_icons` (config in `pubspec.yaml`). Windows `.ico` (multi-size 16–256px) and
@@ -92,7 +94,8 @@ One master feeds every platform icon format:
   not via `flutter_launcher_icons` for Windows, whose generator writes only a single 256px size and ends up with a
   missing icon in Explorer/taskbar/start menu after installation.
 
-Run it once after replacing `icon.png` and commit the generated files (no build step generates them
+The website favicons (`docs/assets/icon-*.png`, `apple-touch-icon.png`, `docs/favicon.ico`) come from the same
+  script. Run both once after changing an SVG and commit the generated files (no build step generates them
 automatically).
 
 ## Release process

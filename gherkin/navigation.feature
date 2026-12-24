@@ -1,4 +1,4 @@
-# Source: lib/ui/navigation_shell.dart, lib/ui/app_view.dart
+# Source: lib/ui/navigation_shell.dart, lib/ui/app_view.dart, lib/ui/widgets/brand_wordmark.dart
 # Implementation: lib/ui/navigation_shell.dart
 @navigation
 Feature: Navigation and in-app menu
@@ -9,6 +9,10 @@ Feature: Navigation and in-app menu
     Then exactly these views are reachable via the header, in this order: Dashboard, Einträge, Konten,
       Fixposten, Vermögenswerte, Einstellungen
     And the active view is visually highlighted (primary color, bold)
+
+  Scenario: Brand wordmark in the header
+    Then the header starts with the gecko mark followed by "FinanzGecko", both in mint in either theme
+    And the mark is decorative — screen readers announce only the name, once
 
   Scenario: Banner actions navigate directly to the matching view
     Given a Dashboard banner with an action button is visible (e.g. the update, overspend, backup, or asset
