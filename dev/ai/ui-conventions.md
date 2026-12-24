@@ -46,7 +46,9 @@ alone are ambiguous once two Konten share a name across banks, so no view lists 
   Systemeinstellungen, and the UI says so instead of silently doing nothing. Linux and Windows know no such
   authorization and always grant. `AppState.setNotificationsEnabled` therefore persists `true` only when
   authorization was actually granted, and returns the effective value so the caller can explain a refusal: a
-  toggle standing on while the OS suppresses every notification would be a lie.
+  toggle standing on while the OS suppresses every notification would be a lie. On Linux the body is escaped
+  (`escapeNotificationMarkup`): notification servers read markup there, and a Vermögenswert name may come from an
+  imported backup.
 - The **foreign-data screen** (`_ForeignDataApp`) explains "this file belongs to another computer" in everyday
   language and deliberately avoids the words key, Keychain and encryption: someone who knows the file from a
   cloud folder expects it to open anywhere, and the text has to clear that expectation and point at
