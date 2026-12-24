@@ -1,4 +1,4 @@
-# FinanzGecko 🦎
+# <img src="assets/icon/icon.png" width="40" height="40" alt="" align="top"> FinanzGecko
 
 Native desktop net-worth tracker. No server, no cloud, no account — all data lives in a single JSON file in the
 app's own data directory. Built with [Flutter](https://flutter.dev), runs locally on Linux, macOS, and Windows.

@@ -15,9 +15,16 @@ gecko — watchful, agile, unobtrusive — as a mascot, not a gimmick.
 
 ![FinanzGecko App Icon](assets/icon/icon.png)
 
-A bar chart whose rightmost, tallest bar transitions into a gecko-head silhouette — mint green on a near-black
-background. A single 1024×1024 master feeds all platform icon formats (macOS/Windows/Linux, taskbar, dock, start
-menu).
+The gecko mark: three rising bars, the tallest growing into a smiling gecko's neck and head, the first curling
+into its spiral tail — mint green (`#00C878`) on a near-black (`#0A0F0C`) rounded tile. The vector master is
+`assets/icon/finanzgecko.svg` (mark alone, transparent); `assets/icon/icon.svg` is the app tile, `icon-macos.svg`
+the same tile on Apple's icon grid. They feed every icon format (macOS/Windows/Linux, taskbar, dock, start menu,
+browser tab, link previews).
+
+- **The mark alone** (no tile) is the in-app logo next to the name „FinanzGecko" — header and splash — and always
+  stays mint, in both themes.
+- **The tile** is the app icon everywhere, deliberately the same in light and dark system appearance.
+- Don't recolor, outline, rotate or stretch the mark.
 
 ## Colors
 
@@ -29,7 +36,7 @@ identical in both variants — they are brand identity, not theme-dependent styl
 <table style="width:100%; border-collapse:collapse; margin:0.5em 0 1.5em;">
 <tr>
 <td style="width:64px; padding:6px 0;"><div style="width:48px; height:48px; border-radius:10px; background:#00C878; border:1px solid rgba(0,0,0,0.12);"></div></td>
-<td style="padding:6px 12px; vertical-align:middle;"><strong>Primary — Mint Green</strong> · <code>#00C878</code><br/><span style="color:#555;">Buttons, active states, app icon, the „🦎 FinanzGecko" wordmark, positive trends</span></td>
+<td style="padding:6px 12px; vertical-align:middle;"><strong>Primary — Mint Green</strong> · <code>#00C878</code><br/><span style="color:#555;">Buttons, active states, app icon, the FinanzGecko wordmark, positive trends</span></td>
 </tr>
 <tr>
 <td style="width:64px; padding:6px 0;"><div style="width:48px; height:48px; border-radius:10px; background:#FF6B6B; border:1px solid rgba(0,0,0,0.12);"></div></td>
@@ -61,7 +68,7 @@ theme:
 </table>
 
 **Rule:** Mint/Coral/Amber as a fill (button, badge background, chart line) — the text variant as type, an icon
-glyph, or a border/focus ring on a light background. Exception: the „🦎 FinanzGecko" wordmark always stays the
+glyph, or a border/focus ring on a light background. Exception: the FinanzGecko wordmark (gecko mark + name) always stays the
 original mint; brand names are exempt from the contrast rule.
 
 ### Surfaces (theme-dependent)

@@ -148,7 +148,6 @@ header.site .wrap {
 header.site img.logo {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
 }
 
 header.site .brand {
@@ -217,7 +216,6 @@ header.site nav a:hover {
 .hero img.logo {
   width: 88px;
   height: 88px;
-  border-radius: 20px;
   margin-bottom: 28px;
 }
 
