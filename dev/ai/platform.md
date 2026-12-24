@@ -57,9 +57,10 @@
   (`docs/assets/icon-{32,192,512}.png`, `icon.png`, `apple-touch-icon.png` — the only opaque one: the mark
   on `#0A0F0C`, since iOS fills transparency with black, `docs/favicon.ico`) are built
   from `icon.png` by `tool/generate_icons.dart` itself (`generateWindowsIcon`/`generateLinuxIcons`/
-  `generateWebIcons`, pure functions, also run by `flutter test`). **No theme-dependent app icon:** Windows and Linux
-  have no mechanism for one, and macOS only through Icon Composer `.icon` files from macOS 26 on — the same icon in
-  every appearance instead (decided December 2026). Reason for the own Windows generator:
+  `generateWebIcons`, pure functions, also run by `flutter test`). **No theme-dependent app icon:** on Windows only
+  MSIX-packaged apps get light/dark taskbar variants (not our Inno Setup installer), Linux has no per-app
+  mechanism, and macOS only through Icon Composer `.icon` files from macOS 26 on — the same icon in every
+  appearance instead (decided December 2026). Reason for the own Windows generator:
   `flutter_launcher_icons`' own Windows generator writes only a single 256px size into the `.ico`
   (`icon_size` config), which leaves Explorer/taskbar/start menu without an icon after install instead of
   downscaling — `generateWindowsIcon` instead produces a real multi-size `.ico` (16–256px).
