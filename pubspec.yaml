@@ -58,6 +58,9 @@ dependencies:
   # "Desktop notifications".
   flutter_local_notifications: ^23.2.0
   package_info_plus: ^10.2.1
+  # Material widgets left the SDK: package:flutter/material.dart is deprecated
+  # since Flutter 3.48. Needs Flutter >=3.47 (the CI pin) — dev/ai/stack.md.
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

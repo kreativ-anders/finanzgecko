@@ -12,7 +12,7 @@ import 'package:finanzgecko/data/app_store.dart';
 import 'package:finanzgecko/state/app_state.dart';
 import 'package:finanzgecko/ui/theme.dart';
 import 'package:finanzgecko/ui/views/entries_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
