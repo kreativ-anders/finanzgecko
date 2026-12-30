@@ -39,7 +39,7 @@ dependencies:
   path: ^1.9.1
   intl: ^0.20.3
   url_launcher: ^6.3.2
-  flutter_secure_storage: ^10.3.1
+  flutter_secure_storage: ^11.2.0
   cryptography: ^2.7.0
   # Routes AES-GCM to the OS implementation (CryptoKit/CommonCrypto on Apple,
   # javax.crypto on Android) instead of the bundled Dart one. On Windows and
