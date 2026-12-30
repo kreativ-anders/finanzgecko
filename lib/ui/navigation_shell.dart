@@ -14,6 +14,7 @@ import 'views/dashboard_view.dart';
 import 'views/entries_view.dart';
 import 'views/settings_view.dart';
 import 'views/subscriptions_view.dart';
+import 'widgets/brand_wordmark.dart';
 
 /// Navigation shell: top nav across the six views, the in-app "Datei" area, and global shortcuts.
 class NavigationShell extends StatefulWidget {
@@ -117,8 +118,8 @@ class _TopBar extends StatelessWidget {
           alignment: WrapAlignment.spaceBetween,
           runSpacing: 8,
           children: [
-            const Text(
-              '🦎 FinanzGecko',
+            const BrandWordmark(
+              height: 20,
               style: TextStyle(fontWeight: FontWeight.w700, color: kPrimary, fontSize: 16),
             ),
             Wrap(

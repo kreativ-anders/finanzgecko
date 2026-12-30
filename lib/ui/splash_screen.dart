@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'theme.dart';
+import 'widgets/brand_wordmark.dart';
 
 /// Timed brand moment: 1100ms hold + 400ms fade, deliberately kept (issue #11) — see dev/ai/ui-conventions.md.
 class SplashScreen extends StatefulWidget {
@@ -49,8 +50,8 @@ class _SplashScreenState extends State<SplashScreen> {
             height: 160,
           ),
           const SizedBox(height: 24),
-          Text(
-            '🦎 FinanzGecko',
+          BrandWordmark(
+            height: 26,
             style: TextStyle(
               color: kTextPrimary,
               fontSize: 20,

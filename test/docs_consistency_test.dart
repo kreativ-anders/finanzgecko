@@ -467,9 +467,47 @@ void main() {
         expect(
           read(page.path).contains('assets/theme.js"></script>'),
           isTrue,
-          reason: '${page.path} lädt style.css, aber nicht theme.js — dort fehlt der Theme-Schalter, '
+          reason:
+              '${page.path} lädt style.css, aber nicht theme.js — dort fehlt der Theme-Schalter, '
               'und eine gespeicherte Wahl würde beim Seitenwechsel ignoriert.',
         );
+      }
+    });
+  });
+
+  group('Icons der Website', () {
+    // A missing icon file fails silently: browsers fall back to a blank tab icon, no console error on the page.
+    final pages = Directory(
+      'docs',
+    ).listSync().whereType<File>().where((f) => f.path.endsWith('.html') && read(f.path).contains('assets/style.css'));
+
+    test('jede Seite verlinkt SVG-Favicon, PNG-Fallback, Apple-Touch-Icon und Manifest', () {
+      for (final page in pages) {
+        final html = read(page.path);
+        for (final link in [
+          'rel="icon" type="image/svg+xml" href="',
+          'rel="icon" type="image/png" sizes="32x32" href="',
+          'rel="apple-touch-icon" href="',
+          'rel="manifest" href="',
+        ]) {
+          expect(html.contains(link), isTrue, reason: '${page.path} fehlt <link $link…>.');
+        }
+      }
+    });
+
+    test('jedes verlinkte Icon, Logo und Manifest-Bild existiert', () {
+      final refs = <String>{};
+      for (final page in pages) {
+        refs.addAll(
+          RegExp(
+            r'(?:href|src)="/?((?:assets/[^"]+\.(?:svg|png|ico))|site\.webmanifest)"',
+          ).allMatches(read(page.path)).map((m) => m.group(1)!),
+        );
+      }
+      refs.addAll(RegExp(r'"src": "/([^"]+)"').allMatches(read('docs/site.webmanifest')).map((m) => m.group(1)!));
+      expect(refs, contains('assets/icon.svg'));
+      for (final ref in refs) {
+        expect(exists('docs/$ref'), isTrue, reason: 'docs/$ref ist verlinkt, existiert aber nicht.');
       }
     });
   });
