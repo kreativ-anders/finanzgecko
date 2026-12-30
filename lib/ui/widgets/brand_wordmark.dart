@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Asset path of the gecko mark, rendered from `assets/icon/finanzgecko.svg` by `tool/render_icons.sh`.
 const kBrandMarkAsset = 'assets/logo/finanzgecko-256.png';

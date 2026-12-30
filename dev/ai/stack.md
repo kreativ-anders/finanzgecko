@@ -5,6 +5,7 @@
 | Area | Choice | Version (see `pubspec.yaml`) |
 |---|---|---|
 | Framework | Flutter (desktop targets only: Linux/macOS/Windows, no mobile/web) | SDK ^3.12.2 |
+| UI widgets | `material_ui` (the Material library, unbundled from the SDK; import `package:material_ui/material_ui.dart` — `package:flutter/material.dart` is deprecated since Flutter 3.48; requires Flutter ≥3.47, matching the CI pin in `release.yml`) | ^1.14.0 |
 | State management | `provider` (`ChangeNotifier` + `ChangeNotifierProvider`) | ^6.1.6 |
 | Persistence | own JSON file, no SQLite/Hive/Isar (deliberate decision, see [dev/architecture.md](../architecture.md)) | — |
 | Encryption | `cryptography` (AES-256-GCM) + `flutter_secure_storage` (key in OS keychain) | ^2.7.0 / ^11.2.0 |
