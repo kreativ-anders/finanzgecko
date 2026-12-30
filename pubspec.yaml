@@ -56,7 +56,7 @@ dependencies:
   # side; on macOS it uses UNUserNotificationCenter, which needs the user
   # authorization the Einstellungen toggle now asks for. dev/ai/ui-conventions.md
   # "Desktop notifications".
-  flutter_local_notifications: ^22.3.0
+  flutter_local_notifications: ^23.2.0
   package_info_plus: ^10.2.1
 
 dev_dependencies:
