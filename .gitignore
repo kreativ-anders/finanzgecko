@@ -68,3 +68,8 @@ app.*.map.json
 
 # Vom Mac-App-Store-Build erzeugtes Upload-Paket — Artefakt, nicht committen.
 /FinanzGecko-mac-appstore.pkg
+
+# Local secrets
+.env
+.env.*
+!.env.example

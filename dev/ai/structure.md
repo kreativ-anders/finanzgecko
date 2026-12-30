@@ -154,7 +154,8 @@ finanzgecko/
 │                                   #   dark is the default and `<img>` fallback. Recapture with: tool/capture_screenshots.sh
 └── .github/
     └── workflows/
-        └── release.yml         # the only workflow. Tag push (v*.*.*) OR manual (workflow_dispatch): first the
+        ├── rechtzeitig.yml     # weekly scan of website and repository, reports to rechtzeitig.dev; builds nothing
+        └── release.yml         # the only build workflow. Tag push (v*.*.*) OR manual (workflow_dispatch): first the
                                    #   `gate` job (analyze + test + icon pipeline), then 3 native build jobs
                                    #   (ubuntu/macos/windows, `needs: gate`) → release assets, then the `release` job
                                    #   (additionally updates CHANGELOG.md, see below). No separate

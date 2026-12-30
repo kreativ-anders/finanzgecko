@@ -23,7 +23,8 @@
   `workflow_dispatch`). A `gate` job (analyze + test + icon pipeline) runs before the build jobs; if it fails, no
   bundle gets built/released. There's deliberately no separate push/PR CI workflow — `flutter analyze`,
   `flutter test`, and `dart format` run locally before commit (see [`CLAUDE.md`](../../CLAUDE.md)), release.yml is the
-  only GitHub workflow in the repo.
+  only workflow that tests, builds or releases. The only other one, `rechtzeitig.yml`, scans the website and the
+  repository weekly (legal basics, privacy, security) and reports to rechtzeitig.dev; it builds and changes nothing.
   **Supply-chain hardening in `release.yml`** (rules.md #9): every `uses:` is pinned to a full commit SHA with the
   tag as a trailing comment — to update an action, resolve the new tag with `git ls-remote --tags <repo>` and
   replace both. The workflow-wide `permissions` are `contents: read`; only `bump-version` and `release` (which
@@ -226,7 +227,7 @@
 - **`CHANGELOG.md`** is maintained exclusively by the `release` job in `release.yml`: on every actual release
   (tag push or version-bump dispatch, not on a plain test build with `bump: none`), a section with the commit
   messages since the previous tag gets prepended and pushed straight to `main`. Deliberately **no** separate
-  push/PR workflow for this — that would water down the "single workflow" decision above.
+  push/PR workflow for this — that would water down the "single build workflow" decision above.
 
 ## The update check, in detail
 
