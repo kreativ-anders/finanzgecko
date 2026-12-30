@@ -5,12 +5,12 @@
 | Area | Choice | Version (see `pubspec.yaml`) |
 |---|---|---|
 | Framework | Flutter (desktop targets only: Linux/macOS/Windows, no mobile/web) | SDK ^3.12.2 |
-| State management | `provider` (`ChangeNotifier` + `ChangeNotifierProvider`) | ^6.1.5 |
+| State management | `provider` (`ChangeNotifier` + `ChangeNotifierProvider`) | ^6.1.6 |
 | Persistence | own JSON file, no SQLite/Hive/Isar (deliberate decision, see [dev/architecture.md](../architecture.md)) | — |
-| Encryption | `cryptography` (AES-256-GCM) + `flutter_secure_storage` (key in OS keychain) | ^2.7.0 / ^10.3.1 |
-| Charts | `fl_chart` (line, donut, stacked area — own wrappers in `lib/ui/widgets/`) | ^1.2.0 |
-| Exchange rates | `http` against the free Frankfurter.app API (ECB reference rates) | ^1.6.0 |
-| OS notifications | `flutter_local_notifications` (native desktop notifications Linux/macOS/Windows; on macOS `UNUserNotificationCenter`, which requires user authorization — hence the opt-in toggle, see [ui-conventions.md](ui-conventions.md)) | ^22.3.0 |
+| Encryption | `cryptography` (AES-256-GCM) + `flutter_secure_storage` (key in OS keychain) | ^2.7.0 / ^11.2.0 |
+| Charts | `fl_chart` (line, donut, stacked area — own wrappers in `lib/ui/widgets/`) | ^1.3.2 |
+| Exchange rates | `http` against the free Frankfurter.app API (ECB reference rates) | ^1.7.0 |
+| OS notifications | `flutter_local_notifications` (native desktop notifications Linux/macOS/Windows; on macOS `UNUserNotificationCenter`, which requires user authorization — hence the opt-in toggle, see [ui-conventions.md](ui-conventions.md)) | ^23.2.0 |
 | App metadata | `package_info_plus` (reads version/build number from the installation at runtime, for Einstellungen → "Hilfe") | ^10.2.1 |
 | Window | `window_manager` (remembers size/maximized state) | ^0.5.2 |
 | File dialogs | `file_selector` (native save/open, no browser download) | ^1.1.0 |
