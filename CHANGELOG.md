@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.13.0 - 2026-12-31
+
+- 🔖 Version 1.13.0+28 (30e463e)
+- ⬆️ Import Material widgets from material_ui instead of the SDK (#36) (32f79f1)
+- 🍱 Add the new FinanzGecko logo to app, icons and website (#23) (297169f)
+- ⬆️ Update fl_chart, http and provider, hold window_manager (#32) (bf294b3)
+- Bump flutter_local_notifications from 22.3.3 to 23.2.0 (#29) (ec4d0d1)
+- Bump flutter_secure_storage from 10.3.4 to 11.2.0 (#30) (7928ee3)
+- Bump the github-actions group with 4 updates (#27) (14eba5f)
+- 🩹 Fix rechtzeitig scan findings (#26) (b346479)
+- 👷 Add weekly rechtzeitig scan (#25) (867f703)
+- 🔒 Show names in Linux notifications as written (#22) (ff3726b)
+- 🔒 Pin wingetcreate to a release and check its SHA-256 (#21) (9f47236)
+- 📝 Clarify manual entry, source licence and backups on the website (0711922)
+- 💚 Pin winget installer to x64/machine in wingetcreate update (fe55151)
+- 📝 Changelog für v1.12.0 (72dfd5c)
+
+
 ## v1.12.0 - 2026-10-31
 
 - 🔖 Version 1.12.0+27 (add007c)
