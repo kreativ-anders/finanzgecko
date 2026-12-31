@@ -7,6 +7,11 @@ updates:
     groups:
       pub-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # 0.6 moved the API we use to legacy.dart, 0.7 needs Flutter 3.50 while
+      # release.yml pins 3.47.0. Drop this together with that Flutter upgrade.
+      - dependency-name: window_manager
+        versions: [">=0.6.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

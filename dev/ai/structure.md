@@ -73,7 +73,7 @@ finanzgecko/
 │       ├── navigation_shell.dart # Navigation shell: top nav, in-app "Datei" menu, keyboard-shortcut wiring (→ backup_actions)
 │       ├── backup_actions.dart   # Backup flow: export/import file dialogs, CSV folder dialog, confirmation prompt, snackbars
 │       ├── app_view.dart         # enum AppView (the six views) + German labels
-│       ├── splash_screen.dart    # Splash on startup
+│       ├── splash_screen.dart    # Splash on startup (kreativ-anders logo + `BrandWordmark`)
 │       ├── theme.dart            # Color constants (light/dark/system via `ThemeScope`), ThemeData, `noSelect()` helper
 │       ├── views/                # One file per main view (see table below)
 │       └── widgets/               # Reusable building blocks (charts, dialogs, banners, form elements)
@@ -81,11 +81,14 @@ finanzgecko/
 │                                  #   path for Einträge and Fixposten (consent → fetch/cache → manual rate)
 │                                  #   account_label.dart: `AccountLabel`/`ColorDot` — the one Konto identity
 │                                  #   block for Konten and Einträge (see ui-conventions.md)
+│                                  #   brand_wordmark.dart: gecko mark + "FinanzGecko" for header and splash
 ├── test/                         # Dart unit/widget tests, mirrored to the Gherkin scenarios (see [testing.md](testing.md))
 │   ├── support/gherkin_runner.dart # tiny, dependency-free Gherkin runner (runs @executable features)
 │   └── bdd/                        # BDD test files: call runFeature(...) + register step defs against lib/
 
-├── tool/generate_icons.dart       # Icon pipeline (one master PNG → every platform icon format)
+├── tool/render_icons.sh          # Icon pipeline stage 1: assets/icon/*.svg → PNG masters, in-app mark, website SVG,
+│                                  #   og-image (tool/og_image.html) — headless Chrome (see platform.md)
+├── tool/generate_icons.dart       # Icon pipeline stage 2: master PNGs → every platform + website icon format
 ├── tool/generate_demo_data.dart   # buildDemoBackup() → demo/finanzgecko-demo.json (anchored to "today"); also invoked by flutter test
 ├── tool/capture_screenshots.sh    # macOS helper: takes the 7 website screenshots per theme at native Retina resolution
 │                                  #   (`screencapture -l <windowid>`, app window only) → build/screenshots/<theme>/
